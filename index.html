@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naveen Raj R H - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --primary: #2D3436;
+      --secondary: #636E72;
+      --accent: #D63031;
+      --background: #F8F9FA;
+      --text: #2D3436;
+    }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: 'Source Sans Pro', sans-serif;
+      font-size: clamp(16px, 2.5vw, 18px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: #2c2c2c;
+      background: #ffffff;
+    }
+    #navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: clamp(60px, 8vh, 70px);
+      background: var(--primary);
+      padding: 0 clamp(20px, 5vw, 60px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+    }
+    #navbar .logo {
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: white;
+    }
+    #navbar .nav-links {
+      display: inline-flex;
+      gap: clamp(15px, 3vw, 30px);
+    }
+    #navbar .nav-links a {
+      font-size: clamp(12px, 1.8vw, 14px);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+    }
+    #navbar .nav-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+    main {
+      margin-top: clamp(60px, 8vh, 70px);
+      padding-top: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+    #intro {
+      min-height: clamp(500px, 80vh, 100vh);
+      padding: clamp(60px, 10vw, 100px) clamp(30px, 8vw, 80px);
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #intro .content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      width: 100%;
+    }
+    #intro .greeting {
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 15px;
+      color: #ffffff;
+      opacity: 0.95;
+    }
+    #intro .name {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      margin: 0 auto 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+    #intro .title {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      opacity: 0.9;
+      text-align: center;
+    }
+    section {
+      padding: clamp(60px, 10vw, 100px) clamp(30px, 8vw, 80px);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      background: #ffffff;
+      color: #2c2c2c;
+      opacity: 1 !important;
+    }
+    section:nth-child(even) {
+      background: #f5f5f5;
+    }
+    section h1, section h2, section h3 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: clamp(30px, 5vw, 50px);
+      color: #1a1a1a !important;
+      text-align: center;
+    }
+    section h3 {
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #2c2c2c !important;
+    }
+    section p, section li, section span {
+      color: #2c2c2c !important;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: clamp(30px, 5vw, 50px);
+      width: 100%;
+    }
+    .block {
+      padding: clamp(20px, 4vw, 30px);
+      border-left: 4px solid var(--accent);
+      background: transparent;
+    }
+    .block p, .block li, .block span {
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.7;
+      color: #2c2c2c !important;
+    }
+    .block .job-title, .block .company {
+      color: #1a1a1a !important;
+      font-weight: 600;
+    }
+    .block .date {
+      color: #5a5a5a !important;
+      font-style: italic;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      padding: 20px 24px;
+      background: #ffffff;
+      border: 2px solid #e0e0e0;
+      border-left: 4px solid var(--accent);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .skill-name {
+      font-size: clamp(14px, 2vw, 16px);
+      font-weight: 600;
+      color: #1a1a1a !important;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e8e8e8;
+      margin-top: 12px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      animation: fillBar 1.5s ease-out forwards;
+    }
+    @keyframes fillBar {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    .btn {
+      border: 2px solid var(--primary);
+      background: transparent;
+      padding: clamp(12px, 2vw, 15px) clamp(25px, 4vw, 35px);
+      font-size: clamp(12px, 1.8vw, 14px);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--primary);
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    footer {
+      padding: clamp(40px, 6vw, 60px) clamp(30px, 8vw, 80px);
+      background: #2e3141;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+    }
+    footer p {
+      font-size: clamp(11px, 1.5vw, 13px);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .animate-on-scroll:not(.visible) {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .animate-on-scroll {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 768px) {
+      #navbar .nav-links a {
+        font-size: 11px;
+        letter-spacing: 0.03em;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .grid, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="logo">Naveen Raj R H</div>
+    <div class="nav-links">
+      <a href="#intro">Home</a>
+      <a href="#summary">Profile</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </div>
+  </nav>
+  <main>
+    <section id="intro">
+      <div class="content">
+        <p class="greeting">Hello, I'm</p>
+        <h1 class="name">Naveen Raj R H</h1>
+        <p class="title">DevOps Engineer | PLM Infrastructure Specialist</p>
+      </div>
+    </section>
+    <section id="summary" class="animate-on-scroll">
+      <div class="container">
+        <h2>Profile</h2>
+        <p>Innovative, resourceful and responsible engineer who tends to optimize the functionality, performance and accuracy of applications and products with better processes, ideas and technologies. Having around 7 years of experience in PLM Infrastructure Management, Unix System, Shell and Python scripting, Apache HTTP Server, Build & Release, Configuration Management and Automation of deployments. Experienced in PLM Domain with applications 3DExperience, Enovia, with the ability to deliver under different circumstances and work in a team as well as an individual contributor.</p>
+        <p><strong>Email:</strong> naveenraj221199@gmail.com | <strong>Location:</strong> Bangalore | <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/raj-naveen" target="_blank">linkedin.com/in/raj-naveen</a></p>
+      </div>
+    </section>
+    <section id="skills" class="animate-on-scroll">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-name">Linux</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Jenkins</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Python</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Docker</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">GitLab</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Shell</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">PowerShell</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">CATIA</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">3DExperience</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Enovia</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">TCL</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">MQL</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Jira</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">ServiceNow</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">SQL</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Grafana</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Datadog</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">AWS EC2</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">AWS EKS</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="animate-on-scroll">
+      <div class="container">
+        <h2>Experience</h2>
+        <div class="grid">
+          <div class="block">
+            <h3 class="job-title">Senior Engineer - DevOps</h3>
+            <p class="company">APTIV</p>
+            <p class="date">August 2023 – Present</p>
+            <ul>
+              <li>Build and Release Management for multiple client projects, ensuring seamless integration and deployment pipelines.</li>
+              <li>Set up and maintained Git repositories, managed code check-ins, and enforced version control best practices.</li>
+              <li>Designed and implemented CI/CD pipelines using Jenkins, Windriver PLM, automating build, test, and deployment processes to improve delivery speed and reliability.</li>
+              <li>Developed Groovy scripts and Dockerfiles to create isolated build environments on AWS, enabling scalable and consistent build operations.</li>
+              <li>Maintained and enhanced build operations using build tools like Bazel and cache management.</li>
+              <li>Automated deployment workflows, reducing manual intervention and minimizing errors across environments.</li>
+              <li>Optimized build infrastructure usage, improving performance and reducing resource costs.</li>
+              <li>Enforced merge gate policies using CI tools to ensure only validated code was merged into release branches.</li>
+              <li>Created and maintained automation scripts for build preparation and deployment tasks using Python CLI.</li>
+              <li>Proactively monitored infrastructure and implemented preventive measures to ensure high availability and performance.</li>
+              <li>Handled incident and problem management, ensuring quick resolution and root cause analysis of issues.</li>
+              <li>Automation of repetitive manual tasks, significantly reducing human error and operational overhead.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3 class="job-title">Senior Engineer - DevOps</h3>
+            <p class="company">RENAULT NISSAN</p>
+            <p class="date">August 2022 – August 2023</p>
+            <ul>
+              <li>Continuous Integration and End-to-End automation for all build and deployments.</li>
+              <li>Experience in Build tools like Apache Ant.</li>
+              <li>Ability to build deployment, build scripts and automated solutions (using scripting languages such as Groovy script, Perl, Shell, Python).</li>
+              <li>Experience in working on source controller tools like SVN, GitLab.</li>
+              <li>Configured the monitoring tools like Kapacitor, Grafana.</li>
+              <li>Knowledge of CI/CD pipeline in GitLab for ensuring standard process of software lifecycle.</li>
+              <li>Building/Maintaining/Updating the monitoring scripts to monitor systems, applications, databases.</li>
+              <li>Manage projects through status meetings, weekly reports, identifying risks and tracking issues with ITIL tools like JIRA.</li>
+              <li>Delivered the TCL scripts for bulk update in the database.</li>
+              <li>Source Code migration from SVN to Gitlab.</li>
+              <li>Report generations from ITIL tools using Python scripting.</li>
+              <li>Bulk data fetching from database using TCL Scripts.</li>
+              <li>Responsible to deploy the code in all the Prod & Non-Prod platform.</li>
+              <li>Participating in on-call application support and responding to application issues when identified.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3 class="job-title">Senior Engineer - Engineering IT</h3>
+            <p class="company">BROSE INDIA AUTOMOTIVE</p>
+            <p class="date">October 2021 – August 2022</p>
+            <ul>
+              <li>Migration of Engineering Data including CAD and CAE documents from ENOVIA V5 to 3DExperience 2019x with analysis and failure handling.</li>
+              <li>Deployment, Testing and Validation of PLM Tool in Quality and PRD Environments.</li>
+              <li>Provide 24*7 support for Production Environment.</li>
+              <li>Delivered the TCL/MQL scripts for bulk update in the database.</li>
+              <li>Enhancements in monitoring scripts.</li>
+              <li>Tracking of source code in Gitlab.</li>
+              <li>Interact with business teams, stakeholders and validate the requirements.</li>
+              <li>Engineering data migration between PLM Applications.</li>
+              <li>Administration and Level 2 Global Support in terms of Technical, Functional and process related support to the team and End users.</li>
+              <li>Experience in resolving Service Request and incidents based on priority.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3 class="job-title">Senior Application Engineer</h3>
+            <p class="company">ALTEM</p>
+            <p class="date">May 2018 – September 2021</p>
+            <ul>
+              <li>Deployment of End-to-End PLM Applications like 3DExperience on Production Environment.</li>
+              <li>Administration, Licensing, Installation, configuration and Troubleshooting of 3DExp – On prem, cloud.</li>
+              <li>Benchmarking and Design Proof of Concepts (POC) for various Customer requirements.</li>
+              <li>Creating/Patching and managing Windows and Linux operating systems.</li>
+              <li>Incidents and Tickets management.</li>
+              <li>Automating report generations for Topology and weight optimization using VBA.</li>
+              <li>Macros Development and Configuration for Automotive design tools.</li>
+              <li>Parametric and non-parametric design automations in automotive design tools like CATIA, Solidworks.</li>
+              <li>Biomorphic Prosthetic Leg Enclosure design development in CATIA surface design.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="education" class="animate-on-scroll">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="grid">
+          <div class="block">
+            <h3 class="job-title">Bachelor of Engineering – Mechanical</h3>
+            <p class="company">PSNA CET (Anna University)</p>
+            <p class="date">2014 - 2018 | CGPA – 7.93/10</p>
+          </div>
+        </div>
+        <h2>Certifications & Publications</h2>
+        <div class="grid">
+          <div class="block">
+            <h3 class="job-title">3DExperience Platform Infrastructure Architecture – Certified Specialist</h3>
+            <p><a href="http://bit.ly/3rLBX9k" target="_blank">http://bit.ly/3rLBX9k</a></p>
+          </div>
+          <div class="block">
+            <h3 class="job-title">Dassault Systemes - Function Driven Generative Designer</h3>
+            <p><a href="http://bit.ly/3aWT5lS" target="_blank">http://bit.ly/3aWT5lS</a></p>
+          </div>
+          <div class="block">
+            <h3 class="job-title">Numerical Investigation of Supersonic Flow over Aero-Disk Spiked Ballistic Bodies</h3>
+            <p>22nd Australasian Fluid Mechanics Conference AFMC2020, Brisbane, Australia (07/12/2020)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p>&copy; 2025 Naveen Raj R H. All rights reserved.</p>
+    </footer>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.animate-on-scroll');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+</body>
+</html>
